@@ -1,5 +1,3 @@
-DROP TABLE dds.l_order_product;
-
 CREATE TABLE IF NOT EXISTS dds.l_order_product (
     hk_order_product_pk UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     h_order_pk UUID NOT NULL REFERENCES dds.h_order(h_order_pk),
@@ -9,8 +7,6 @@ CREATE TABLE IF NOT EXISTS dds.l_order_product (
     UNIQUE (h_order_pk, h_product_pk)
 );
 
-
-DROP TABLE dds.l_product_restaurant;
 
 CREATE TABLE IF NOT EXISTS dds.l_product_restaurant (
     hk_product_restaurant_pk UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -22,9 +18,6 @@ CREATE TABLE IF NOT EXISTS dds.l_product_restaurant (
 );
 
 
-
-DROP TABLE dds.l_product_category;
-
 CREATE TABLE IF NOT EXISTS dds.l_product_category (
     hk_product_category_pk UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     h_product_pk UUID NOT NULL REFERENCES dds.h_product(h_product_pk),
@@ -33,7 +26,6 @@ CREATE TABLE IF NOT EXISTS dds.l_product_category (
     load_src VARCHAR NOT NULL DEFAULT 'orders-system-kafka',
     UNIQUE (h_product_pk, h_category_pk)
 );
-
 
 
 CREATE TABLE IF NOT EXISTS dds.l_order_user (

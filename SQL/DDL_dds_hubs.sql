@@ -17,7 +17,6 @@ CREATE TABLE IF NOT EXISTS dds.h_product (
 );
 
 -- Хаб категорий
-DROP TABLE dds.h_category;
 CREATE TABLE IF NOT EXISTS dds.h_category (
     h_category_pk UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     category_name VARCHAR NOT NULL UNIQUE,
@@ -34,7 +33,6 @@ CREATE TABLE IF NOT EXISTS dds.h_restaurant (
 );
 
 -- Хаб заказов
-DROP TABLE dds.h_order;
 CREATE TABLE IF NOT EXISTS dds.h_order (
     h_order_pk UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     order_id int NOT NULL UNIQUE,

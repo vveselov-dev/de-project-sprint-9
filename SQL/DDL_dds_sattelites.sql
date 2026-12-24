@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS dds.s_user_names (
     PRIMARY KEY (h_user_pk, load_dt)
 );
 
-
 CREATE TABLE IF NOT EXISTS dds.s_product_names (
     h_product_pk UUID NOT NULL REFERENCES dds.h_product(h_product_pk),
     name VARCHAR NOT NULL,
@@ -27,8 +26,6 @@ CREATE TABLE IF NOT EXISTS dds.s_restaurant_names (
     PRIMARY KEY (h_restaurant_pk, load_dt)
 );
 
-
-
 CREATE TABLE IF NOT EXISTS dds.s_order_cost (
     h_order_pk UUID NOT NULL REFERENCES dds.h_order(h_order_pk),
     cost DECIMAL(19, 5) NOT NULL CHECK (cost >= 0),
@@ -38,8 +35,6 @@ CREATE TABLE IF NOT EXISTS dds.s_order_cost (
     hk_order_cost_hashdiff UUID NOT NULL DEFAULT gen_random_uuid(),
     PRIMARY KEY (h_order_pk, load_dt)
 );
-
-
 
 CREATE TABLE IF NOT EXISTS dds.s_order_status (
     h_order_pk UUID NOT NULL REFERENCES dds.h_order(h_order_pk),
