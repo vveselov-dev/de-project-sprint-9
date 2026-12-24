@@ -4,6 +4,7 @@ lessons/
 .vscode
 logs
 YandexInternalRootCA.crt
+values.yaml
 
 __pycache__/
 .mypy_cache
