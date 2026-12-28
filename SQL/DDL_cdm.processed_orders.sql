@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS cdm.processed_orders (
+    order_id INT PRIMARY KEY,
+    processed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
